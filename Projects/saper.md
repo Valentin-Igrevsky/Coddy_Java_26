@@ -66,3 +66,42 @@ public class Board {
     }
 }
 ```
+
+```java
+public class Cell {
+    private boolean mine;    // Если ли мина? true - есть, false - нету
+    private boolean open;    // Открыта ли клетка? true - да, false - нет
+    private boolean flagged; // Стоит ли флаг? true - да, false - нет
+    private int neighbors;   // Количество мин в соседних клетках
+
+    public boolean isMine() { return mine; }
+
+    public void setMine(boolean mine) {
+        this.mine = mine;
+    }
+
+    public boolean isOpen() {
+        return open;
+    }
+
+    public void setOpen(boolean open) {
+        this.open = open;
+    }
+
+    public boolean isFlagged() {
+        return flagged;
+    }
+
+    public void setFlagged(boolean flagged) {
+        this.flagged = flagged;
+    }
+
+    public int getNeighbors() {
+        return neighbors;
+    }
+
+    public void setNeighbors(int neighbors) {
+        this.neighbors = neighbors;
+    }
+}
+```
