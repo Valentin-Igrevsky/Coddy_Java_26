@@ -20,8 +20,8 @@ public class Board {
             }
         }
 
-        // метод установки мин
-        // метод подсчета соседних мин для клетки
+        placeMines();
+        countNeighbors();
     }
 
     private void placeMines() {
@@ -64,15 +64,59 @@ public class Board {
             }
         }
     }
+
+    public boolean isWon() {
+        for (Cell[] line: cells) {
+            for (Cell cell: line) {
+                if (!cell.isMine() && !cell.isOpen()) return false;
+            }
+        }
+        return true;
+    }
+
+    public void toggleFlag(int row, int col) {
+        Cell cell = cells[row][col];
+        cell.setFlagged(!cell.isFlagged());
+    }
+
+    public int minesLeft() {
+        int flag = 0;
+        for (Cell[] line: cells) {
+            for (Cell cell: line) {
+                if (cell.isFlagged()) {
+                    flag++;
+                }
+            }
+        }
+        return minesCounts - flag;
+    }
+
+    private char symbol(int row, int col, boolean showMines) {
+        Cell cell = cells[row][col];
+
+        if (cell.isOpen()) {
+            if (cell.isMine()) return '*';
+            if (cell.getNeighbors() == 0) return '.';
+            return (char) ('0' + cell.getNeighbors());
+        }
+
+        if (showMines) {
+            if (cell.isMine()) return '*';
+            if (cell.isFlagged()) return  'x';
+        }
+
+        if (cell.isFlagged()) return 'F';
+        return '#';
+    }
 }
 ```
 
 ```java
 public class Cell {
-    private boolean mine;    // Если ли мина? true - есть, false - нету
-    private boolean open;    // Открыта ли клетка? true - да, false - нет
-    private boolean flagged; // Стоит ли флаг? true - да, false - нет
-    private int neighbors;   // Количество мин в соседних клетках
+    private boolean mine;
+    private boolean open;
+    private boolean flagged;
+    private int neighbors;
 
     public boolean isMine() { return mine; }
 
