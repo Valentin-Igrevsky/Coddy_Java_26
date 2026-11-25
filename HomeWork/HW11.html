@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Домашнее задание №11</title>
+
+    <style>
+        :root {
+            --bg: #f4f1ea;
+            --card-bg: #ffffff;
+            --text: #2b2620;
+            --text-soft: #6b6355;
+            --accent: #c9622a;
+            --accent-dark: #a84f20;
+            --border: #e4ddcf;
+            --correct: #2f7d4f;
+            --correct-bg: #e6f4ea;
+            --wrong: #c0392b;
+            --wrong-bg: #fbe9e7;
+            --option-bg: #fbfaf7;
+            --option-hover: #f1ebdd;
+            --code-bg: #2b2620;
+            --code-text: #f4f1ea;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            box-sizing: border-box;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #1c1a17;
+                --card-bg: #26231f;
+                --text: #efe9df;
+                --text-soft: #a89f8e;
+                --accent: #e08a4f;
+                --accent-dark: #f0a06a;
+                --border: #3a3630;
+                --correct: #6fce93;
+                --correct-bg: #1f3527;
+                --wrong: #ec7a68;
+                --wrong-bg: #3a2320;
+                --option-bg: #2e2a24;
+                --option-hover: #38332b;
+                --code-bg: #12100e;
+                --code-text: #efe9df;
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #1c1a17;
+            --card-bg: #26231f;
+            --text: #efe9df;
+            --text-soft: #a89f8e;
+            --accent: #e08a4f;
+            --accent-dark: #f0a06a;
+            --border: #3a3630;
+            --correct: #6fce93;
+            --correct-bg: #1f3527;
+            --wrong: #ec7a68;
+            --wrong-bg: #3a2320;
+            --option-bg: #2e2a24;
+            --option-hover: #38332b;
+            --code-bg: #12100e;
+            --code-text: #efe9df;
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+            line-height: 1.5;
+            padding: 24px 16px 64px;
+        }
+
+        .wrap {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        header .badge {
+            display: inline-block;
+            font-size: 13px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 999px;
+            padding: 4px 14px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: clamp(22px, 5vw, 30px);
+            margin: 0 0 8px;
+        }
+
+        header p {
+            color: var(--text-soft);
+            margin: 0;
+            font-size: 15px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px 20px 22px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        .q-head {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .q-num {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+
+        .q-text {
+            font-weight: 600;
+            font-size: 17px;
+        }
+
+        .q-hint {
+            font-size: 12.5px;
+            color: var(--text-soft);
+            margin: 0 0 12px 26px;
+        }
+
+        .q-meta {
+            display: inline-block;
+            font-size: 11.5px;
+            color: var(--accent);
+            background: var(--option-bg);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 2px 10px;
+            margin: 0 0 10px 26px;
+        }
+
+        pre.code {
+            background: var(--code-bg);
+            color: var(--code-text);
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin: 0 0 14px 26px;
+            font-family: "Consolas", "Menlo", monospace;
+            font-size: 13.5px;
+            overflow-x: auto;
+            max-width: calc(100% - 26px);
+            white-space: pre;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label.option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--option-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease;
+            font-size: 15px;
+        }
+
+        label.option:hover {
+            background: var(--option-hover);
+        }
+
+        label.option input {
+            accent-color: var(--accent);
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+        }
+
+        label.option code {
+            font-family: "Consolas", "Menlo", monospace;
+        }
+
+        label.option.correct-mark {
+            border-color: var(--correct);
+            background: var(--correct-bg);
+            color: var(--correct);
+        }
+
+        label.option.wrong-mark {
+            border-color: var(--wrong);
+            background: var(--wrong-bg);
+            color: var(--wrong);
+        }
+
+        .result-line {
+            font-size: 13.5px;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .result-line.ok {
+            color: var(--correct);
+        }
+
+        .result-line.bad {
+            color: var(--wrong);
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 28px;
+            cursor: pointer;
+            transition: transform 0.1s ease, background 0.15s ease;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        #submitBtn {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        #submitBtn:hover {
+            background: var(--accent-dark);
+        }
+
+        #resetBtn {
+            background: transparent;
+            color: var(--text-soft);
+            border: 1px solid var(--border);
+            display: none;
+        }
+
+        #summary {
+            display: none;
+            text-align: center;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px 20px;
+            margin-bottom: 18px;
+        }
+
+        #summary .score {
+            font-size: 38px;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        #summary .msg {
+            color: var(--text-soft);
+            font-size: 15px;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-soft);
+            font-size: 12.5px;
+            margin-top: 20px;
+        }
+    </style>
+
+    <!-- ============================================================
+         СТИЛИ ПАЗЛА
+         ============================================================ -->
+    <style>
+        /* --- Область кода -------------------------------------------- */
+        .code-area {
+            background: var(--code-bg);
+            color: var(--code-text);
+            border-radius: 12px;
+            padding: 10px 10px;
+            font-family: "Consolas", "Menlo", monospace;
+            font-size: 12.5px;
+            line-height: 1.5;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* --- Явное разделение методов ------------------------------- */
+        .method-label {
+            font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+            font-size: 10.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-weight: 700;
+            color: var(--accent);
+            opacity: 0.9;
+            margin: 16px 0 6px;
+            padding-top: 12px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.14);
+        }
+
+        .method-label:first-child {
+            margin-top: 0;
+            padding-top: 0;
+            border-top: none;
+        }
+
+        /* --- Слоты --------------------------------------------------- */
+        .slot {
+            border: 1px dashed rgba(255, 255, 255, 0.18);
+            border-radius: 7px;
+            margin: 2px 0;
+            transition: border-color .15s ease, background .15s ease;
+        }
+
+        .slot.over {
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .slot-inner {
+            display: block;
+            min-height: 26px;
+        }
+
+        .slot-inner:empty::before {
+            content: "";
+            display: block;
+            height: 26px;
+        }
+
+        .slot.correct-mark {
+            border-color: var(--correct);
+            background: var(--correct-bg);
+        }
+
+        .slot.wrong-mark {
+            border-color: var(--wrong);
+            background: var(--wrong-bg);
+        }
+
+        .slot.missing-mark {
+            border-color: var(--wrong);
+            border-style: dotted;
+            background: transparent;
+        }
+
+        .slot.correct-mark .block {
+            background: var(--correct-bg);
+            border-color: var(--correct);
+            color: var(--correct);
+        }
+
+        .slot.wrong-mark .block {
+            background: var(--wrong-bg);
+            border-color: var(--wrong);
+            color: var(--wrong);
+        }
+
+        /* --- Блок кода ----------------------------------------------- */
+        .block {
+            display: inline-block;
+            max-width: 100%;
+            overflow-x: auto;
+            white-space: pre;
+            font-family: "Consolas", "Menlo", monospace;
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: var(--text);
+            background: var(--option-bg);
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 2px 9px;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+            transition: box-shadow .15s ease, border-color .15s ease, background .15s ease;
+        }
+
+        .block:hover {
+            box-shadow: 0 1px 6px rgba(0, 0, 0, .18);
+        }
+
+        .block:active {
+            cursor: grabbing;
+        }
+
+        .block.dragging {
+            opacity: .4;
+        }
+
+        .block.selected {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+
+        /* --- Полупрозрачные маркеры отступов ------------------------- */
+        .indent-guide {
+            display: inline-block;
+            width: 0;
+            overflow: visible;
+            opacity: 0.35;
+            vertical-align: baseline;
+        }
+
+        /* --- Набор блоков: вертикальный список ---------------------- */
+        .pool {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
+            padding: 6px;
+            border-radius: 10px;
+            background: var(--option-bg);
+            border: 1px solid var(--border);
+        }
+
+        .pool .block {
+            flex: 0 0 auto;
+        }
+
+        /* --- Нижняя панель действий --------------------------------- */
+        .actions-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            background: transparent;
+        }
+
+        #resetBtn {
+            display: inline-block;
+        }
+
+        /* --- Легенда ------------------------------------------------- */
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 12.5px;
+            color: var(--text-soft);
+            margin-top: 10px;
+        }
+
+        .legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend i {
+            width: 12px;
+            height: 12px;
+            border-radius: 4px;
+            display: inline-block;
+            border: 1px solid var(--border);
+        }
+
+        .legend .sw-ok {
+            background: var(--correct-bg);
+            border-color: var(--correct);
+        }
+
+        .legend .sw-bad {
+            background: var(--wrong-bg);
+            border-color: var(--wrong);
+        }
+
+        .legend .sw-pipe {
+            width: auto;
+            height: auto;
+            border: none;
+            background: transparent;
+            font-family: monospace;
+            font-weight: 700;
+            opacity: 0.45;
+        }
+
+        /* --- Наглядные примеры для объяснения алгоритма ---------------- */
+        .visual-example {
+            margin: 10px 0 4px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--option-bg);
+        }
+
+        .visual-title {
+            margin: 0 0 8px;
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .visual-note {
+            margin: 8px 0 0;
+            color: var(--text-soft);
+            font-size: 12px;
+        }
+
+        .mini-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 34px);
+            gap: 4px;
+            width: max-content;
+            max-width: 100%;
+        }
+
+        .mini-grid.small-3 {
+            grid-template-columns: repeat(3, 42px);
+        }
+
+        .mini-grid.with-outside {
+            grid-template-columns: repeat(7, 34px);
+        }
+
+        /* Клетки за границей поля */
+        .mini-cell.outside {
+            position: relative;
+            background: var(--bg);
+            border-style: dashed;
+            color: var(--text-soft);
+            opacity: .72;
+        }
+
+        .mini-cell.outside .coord {
+            position: absolute;
+            top: 1px;
+            left: 3px;
+            font-size: 8px;
+            opacity: .7;
+        }
+
+        .mini-grid.with-outside {
+            grid-template-columns: repeat(7, 28px);
+        }
+
+        /* --- Интерактивный пример isInside ------------------------------- */
+        .mini-grid.interactive .mini-cell {
+            cursor: pointer;
+            transition: transform .08s ease, background .15s ease, border-color .15s ease;
+        }
+
+        .mini-grid.interactive .mini-cell:hover {
+            transform: scale(1.06);
+        }
+
+        /* Клетка внутри поля: зелёный */
+        .mini-grid.interactive .mini-cell.picked-ok {
+            background: var(--correct-bg);
+            border: 2px solid var(--correct);
+            color: var(--correct);
+            font-weight: 700;
+            opacity: 1;
+            transform: scale(1.06);
+        }
+
+        /* Клетка за границей поля: красный пунктир */
+        .mini-grid.interactive .mini-cell.picked-bad {
+            background: var(--wrong-bg);
+            border: 2px dashed var(--wrong);
+            color: var(--wrong);
+            font-weight: 700;
+            opacity: 1;
+            transform: scale(1.06);
+        }
+
+        /* Точка-подсказка для примера */
+        .mini-grid.interactive .mini-cell.outside .coord {
+            pointer-events: none;
+        }
+
+        .mini-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 32px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            background: var(--card-bg);
+            color: var(--text);
+            font: 12px "Consolas", monospace;
+        }
+
+        .mini-cell.current {
+            background: var(--correct-bg);
+            border: 2px solid var(--correct);
+            color: var(--correct);
+            font-weight: 700;
+        }
+
+        .mini-cell.neighbor {
+            background: #fff0d9;
+            border-color: #d99a3b;
+            color: #80500b;
+            font-weight: 700;
+        }
+
+        .mini-cell.skipped {
+            background: var(--wrong-bg);
+            border: 2px dashed var(--wrong);
+            color: var(--wrong);
+            font-weight: 700;
+        }
+
+        .visual-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .visual-labels {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            font-size: 12px;
+            color: var(--text-soft);
+        }
+
+        .visual-labels b {
+            color: var(--text);
+        }
+
+        .visual-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: var(--text-soft);
+        }
+
+        .visual-legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .visual-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 3px;
+            border: 1px solid var(--border);
+            display: inline-block;
+            background: var(--card-bg);
+        }
+
+        .visual-dot.current {
+            background: var(--correct-bg);
+            border-color: var(--correct);
+        }
+
+        .visual-dot.neighbor {
+            background: #fff0d9;
+            border-color: #d99a3b;
+        }
+
+        .visual-dot.skipped {
+            background: var(--wrong-bg);
+            border-color: var(--wrong);
+        }
+
+        .coord-example {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 7px;
+            font: 13px "Consolas", monospace;
+        }
+
+        .coord-chip {
+            padding: 5px 8px;
+            border-radius: 6px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+        }
+
+        .coord-arrow {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        @media (max-width: 420px) {
+            .mini-grid {
+                grid-template-columns: repeat(5, 28px);
+                gap: 3px;
+            }
+
+            .mini-grid.small-3 {
+                grid-template-columns: repeat(3, 36px);
+            }
+
+            .mini-cell {
+                min-height: 28px;
+                font-size: 11px;
+            }
+        }
+
+
+        /* --- Интерактивная визуализация подсчёта мин ------------------- */
+        .mine-demo {
+            margin-top: 18px;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--option-bg);
+        }
+
+        .mine-demo h3 {
+            margin: 0 0 6px;
+            font-size: 16px;
+        }
+
+        .mine-demo-intro {
+            margin: 0 0 12px;
+            color: var(--text-soft);
+            font-size: 13px;
+        }
+
+        .mine-demo-grid-wrap {
+            overflow-x: auto;
+            padding: 4px 0 8px;
+        }
+
+        .mine-demo-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(34px, 1fr));
+            gap: 4px;
+            width: min(100%, 390px);
+            min-width: 270px;
+            margin: 0 auto;
+        }
+
+        .mine-demo-cell {
+            min-height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--card-bg);
+            color: var(--text);
+            font: 13px "Consolas", monospace;
+            position: relative;
+        }
+
+        .mine-demo-cell.outside {
+            background: var(--bg);
+            border-style: dashed;
+            color: var(--text-soft);
+            opacity: .72;
+        }
+
+        .mine-demo-cell.mine {
+            background: #3b302b;
+            color: #fff;
+            border-color: #3b302b;
+        }
+
+        .mine-demo-cell.done {
+            background: var(--correct-bg);
+            border-color: var(--correct);
+            color: var(--correct);
+            font-weight: 800;
+        }
+
+        .mine-demo-cell.current {
+            outline: 3px solid var(--accent);
+            outline-offset: 1px;
+            z-index: 1;
+        }
+
+        .mine-demo-cell.neighbor-now {
+            background: #fff0d9;
+            border: 2px solid #d99a3b;
+            color: #80500b;
+            font-weight: 800;
+        }
+
+        .mine-demo-cell.invalid-now {
+            background: #ffe1e1;
+            border: 2px solid #dc2626;
+            color: #b91c1c;
+            font-weight: 800;
+            box-shadow: inset 0 0 0 1px #dc2626;
+        }
+
+        .mine-demo-cell.neighbor-seen {
+            box-shadow: inset 0 0 0 2px #d99a3b;
+        }
+
+        .mine-demo-cell .coord {
+            position: absolute;
+            top: 1px;
+            left: 3px;
+            font-size: 8px;
+            opacity: .7;
+        }
+
+        .mine-demo-cell .symbol {
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        .mine-demo-status {
+            min-height: 170px;
+            margin: 10px 0;
+            padding: 9px 11px;
+            border-radius: 8px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        .mine-demo-status > div {
+            padding: 1px 0;
+            line-height: 1.45;
+        }
+
+        .mine-demo-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .mine-demo-controls button {
+            padding: 9px 15px;
+            font-size: 13px;
+        }
+
+        .mine-demo-controls .secondary {
+            background: transparent;
+            color: var(--text-soft);
+            border: 1px solid var(--border);
+        }
+
+        .mine-demo-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px 14px;
+            margin-top: 10px;
+            color: var(--text-soft);
+            font-size: 11px;
+        }
+
+        .mine-demo-legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .mine-demo-key {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            border: 1px solid var(--border);
+            display: inline-block;
+        }
+
+        .mine-demo-key.mine {
+            background: #3b302b;
+            border-color: #3b302b;
+        }
+
+        .mine-demo-key.current {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .mine-demo-key.neighbor {
+            background: #fff0d9;
+            border-color: #d99a3b;
+        }
+
+        .mine-demo-key.done {
+            background: var(--correct-bg);
+            border-color: var(--correct);
+        }
+
+        .mine-demo-key.skipped {
+            background: var(--wrong-bg);
+            border-color: var(--wrong);
+        }
+
+        @media (max-width: 420px) {
+            .mine-demo-grid {
+                gap: 3px;
+                min-width: 250px;
+            }
+
+            .mine-demo-cell {
+                min-height: 33px;
+                font-size: 11px;
+            }
+        }
+
+        /* --- Подсказка «это интерактивный пример» ----------------------- */
+        .visual-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 0 12px;
+            padding: 6px 12px 6px 8px;
+            border: 1px dashed var(--accent);
+            border-radius: 999px;
+            background: var(--option-bg);
+            color: var(--text-soft);
+            font-size: 12.5px;
+            line-height: 1.3;
+        }
+
+        .visual-hint-emoji {
+            display: inline-block;
+            font-size: 18px;
+            line-height: 1;
+            animation: visual-hint-bounce 1s ease-in-out infinite;
+        }
+
+        @keyframes visual-hint-bounce {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-3px) rotate(-10deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .visual-hint-emoji {
+                animation: none;
+            }
+        }
+
+        .section-chips {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
+            margin: 0 0 10px;
+        }
+
+        .section-chips span {
+            padding: 6px 12px;
+            border: 1px solid var(--accent);
+            border-radius: 999px;
+            background: var(--option-bg);
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.4;
+            max-width: 100%;
+        }
+    </style>
+
+    <style>
+        .zero-grid {
+            display: grid;
+            grid-template-columns:repeat(5, minmax(0, 1fr));
+            gap: 4px;
+            width: min(100%, 340px);
+            margin: 12px auto
+        }
+
+        .zero-cell {
+            min-height: 42px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font: 14px Consolas, monospace;
+            position: relative;
+            color: var(--text)
+        }
+
+        .zero-cell.mine {
+            background: #3b302b;
+            color: white
+        }
+
+        .zero-cell.open {
+            background: var(--correct-bg);
+            border-color: var(--correct);
+            font-weight: 700
+        }
+
+        .zero-cell.zero-current {
+            outline: 3px solid var(--accent);
+            outline-offset: 1px;
+            z-index: 1
+        }
+
+        .zero-cell.newly {
+            background: #fff0d9;
+            border: 2px solid #d99a3b;
+            color: #80500b
+        }
+
+        .zero-cell.neighbor-current {
+            outline: 3px solid #d99a3b;
+            outline-offset: 1px;
+            z-index: 2
+        }
+
+        .zero-cell.skipped {
+            box-shadow: inset 0 0 0 2px var(--wrong)
+        }
+
+        .zero-cell.flagged:after {
+            content: '⚑';
+            position: absolute;
+            right: 2px;
+            top: -3px;
+            font-size: 12px;
+            color: var(--wrong)
+        }
+
+        .zero-loop-state {
+            display: grid;
+            grid-template-columns:repeat(5, minmax(0, 1fr));
+            gap: 6px;
+            margin: 10px 0;
+            padding: 10px;
+            background: var(--option-bg);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            font-size: 12px;
+            text-align: center
+        }
+
+        .zero-loop-state div {
+            padding: 5px 2px;
+            background: var(--card-bg);
+            border-radius: 6px;
+            border: 1px solid var(--border)
+        }
+
+        .zero-loop-state b {
+            display: block;
+            color: var(--accent);
+            font: 700 14px Consolas, monospace
+        }
+
+        .zero-code {
+            margin: 10px 0;
+            border-radius: 9px;
+            overflow: hidden;
+            background: var(--code-bg);
+            color: var(--code-text)
+        }
+
+        .zero-code-title {
+            padding: 8px 12px;
+            border-bottom: 1px solid #ffffff22;
+            font-size: 12px;
+            color: #c9bca9
+        }
+
+        .zero-code pre {
+            margin: 0;
+            padding: 10px 12px;
+            overflow-x: auto;
+            font: 11.5px/1.55 Consolas, monospace
+        }
+
+        .zero-code code span {
+            display: block;
+            padding: 0 5px;
+            border-radius: 3px;
+            white-space: pre
+        }
+
+        .zero-code code span.active-line {
+            background: #80511f;
+            color: #fff4df;
+            outline: 1px solid #d99a3b
+        }
+
+        .zero-status {
+            min-height: 170px;
+            margin: 10px 0;
+            padding: 9px 11px;
+            border-radius: 8px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            font-size: 13px
+        }
+
+        .zero-status > div {
+            padding: 1px 0;
+            line-height: 1.45
+        }
+
+        .zero-controls {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center
+        }
+
+        .zero-controls button {
+            padding: 9px 15px;
+            font-size: 13px
+        }
+
+        .zero-controls .secondary {
+            background: transparent;
+            color: var(--text-soft);
+            border: 1px solid var(--border)
+        }
+
+        @media (max-width: 420px) {
+            .zero-cell {
+                min-height: 34px;
+                font-size: 12px
+            }
+
+            .zero-grid {
+                gap: 3px
+            }
+
+            .zero-loop-state {
+                gap: 3px;
+                font-size: 10px
+            }
+
+            .zero-code pre {
+                font-size: 10px;
+                padding: 8px
+            }
+        }
+    </style>
+
+</head>
+<body>
+<div class="wrap">
+    <header><span class="badge">Разработка игр на Java</span>
+        <h1>Домашнее задание №11</h1>
+        <p>(с 22.11.26 до 29.11.26)</p></header>
+    <div class="card">
+        <div class="q-head"><span class="q-num">?</span><span class="q-text">Что будет в задании</span></div>
+        <p class="q-hint" style="margin:0 0 8px 0;">Задание состоит из трёх разделов:</p>
+        <p class="section-chips"><span>«Разбор алгоритма»</span></p>
+        <p class="q-hint" style="margin:0 0 8px 0;">В разделе будет подробное объяснение метода <b>expandZeros()</b>,
+            который открывает соседние клетки вокруг уже открытых пустых клеток. Он повторяет обход поля, пока больше не
+            появляется новых открытых клеток.</p>
+        <p class="section-chips"><span>«Как раскрывается область»</span></p>
+        <p class="q-hint" style="margin:0 0 8px 0;">Интерактивная визуализация, где можно посмотерть, как открытие одной
+            пустой клетки постепенно раскрывает соседние клетки и целые области игрового поля.</p>
+        <p class="section-chips"><span>«Основное задание»</span></p>
+        <p class="q-hint" style="margin:0 0 8px 0;">В основном задании вам нужно будет собрать код описанного метода
+            <code>expandZeros()</code> из готовых блоков. Перетащите блоки в слоты (на
+            телефоне - нажмите на блок, затем на слот). Есть лишние блоки-обманки.</p></div>
+
+    <div class="card">
+        <div class="q-head"><span class="q-num">i</span><span class="q-text">Разбор алгоритма</span></div>
+        <p class="q-hint" style="margin:0 0 12px">Метод <code>expandZeros()</code> нужен, чтобы игроку не приходилось
+            открывать каждую пустую клетку отдельно. Если открытая клетка не содержит мин и рядом с ней нет мин,
+            программа открывает все клетки вокруг неё. Если среди них есть другие пустые клетки, область продолжает
+            расширяться.</p>
+        <h3 style="font-size:16px;margin:16px 0 6px">1. Начинаем повторение</h3>
+        <pre class="code">boolean changed = true;
+
+while (changed) {
+    changed = false;
+    ...
+}</pre>
+        <ul style="margin:0 0 12px 20px;padding:0">
+            <li><code>changed</code> показывает, удалось ли открыть хотя бы одну новую клетку за текущий проход.</li>
+            <li>Перед каждым проходом устанавливаем <code>changed = false</code>. Если в ходе обхода откроется новая
+                клетка, значение станет <code>true</code>.
+            </li>
+            <li>Цикл <code>while</code> повторится, если появились изменения. Когда целый проход не откроет ни одной
+                клетки, цикл завершится.
+            </li>
+        </ul>
+        <div class="visual-example"><p class="visual-title">Зачем нужен while?</p>
+            <div class="visual-row">
+                <div class="mini-grid small-3"><span class="mini-cell current">0</span><span class="mini-cell neighbor">0</span><span
+                        class="mini-cell">1</span><span class="mini-cell neighbor">0</span><span
+                        class="mini-cell neighbor">0</span><span class="mini-cell">1</span><span
+                        class="mini-cell">1</span><span class="mini-cell">1</span><span class="mini-cell">1</span></div>
+                <div class="visual-labels"><b>Проход 1</b><span>Открыли соседние клетки.</span><b>Проход 2</b><span>Проверяем вновь открытые нули.</span><b>Завершение</b><span>Если новых клеток нет, <code>changed</code> останется <code>false</code>, цикл завершается и открытие клеток заканчивается.</span>
+                </div>
+            </div>
+        </div>
+        <h3 style="font-size:16px;margin:20px 0 6px">2. Перебираем всё поле</h3>
+        <pre class="code">for (int r = 0; r &lt; rows; r++) {
+    for (int c = 0; c &lt; cols; c++) {
+        ...
+    }
+}</pre>
+        <p class="q-hint" style="margin:0 0 8px">Внешний цикл <code>r</code> проходит по строкам, внутренний
+            <code>c</code> - по столбцам. Так программа проверяет каждую клетку массива <code>cells</code>, т.е. каждую
+            клетку игрового поля.</p>
+        <h3 style="font-size:16px;margin:20px 0 6px">3. Выбираем подходящую клетку</h3>
+        <pre class="code">Cell cell = cells[r][c];
+if (!cell.isOpen() || cell.isMine() || cell.getNeighborMines() != 0) {
+    continue;
+}</pre>
+        <p class="q-hint" style="margin:0 0 8px">Сначала получаем объект клетки. Затем проверяем три причины, по которым
+            её не нужно раскрывать дальше:</p>
+        <ul style="margin:0 0 12px 20px;padding:0">
+            <li><code>!cell.isOpen()</code> - клетка ещё закрыта. Начинать расширение от неё нельзя.</li>
+            <li><code>cell.isMine()</code> - в клетке мина. Её нельзя считать пустой.</li>
+            <li><code>cell.getNeighborMines() != 0</code> - рядом есть хотя бы одна мина, поэтому область от этой клетки
+                не расширяется.
+            </li>
+        </ul>
+        <p class="q-hint">Оператор <code>||</code> означает «ИЛИ». Если верно хотя бы одно условие, команда <code>continue</code>
+            пропускает оставшуюся часть текущего шага цикла и переходит к следующей клетке.</p>
+        <h3 style="font-size:16px;margin:20px 0 6px">4. Перебираем соседей</h3>
+        <pre class="code">for (int dr = -1; dr &lt;= 1; dr++) {
+    for (int dc = -1; dc &lt;= 1; dc++) {
+        ...
+    }
+}</pre>
+        <p class="q-hint">Смещения <code>dr</code> и <code>dc</code> принимают значения -1, 0 и 1. Это девять позиций:
+            восемь соседей и сама клетка в центре (0, 0).</p>
+        <div class="visual-example"><p class="visual-title">Девять позиций вокруг открытого нуля</p>
+            <div class="visual-row">
+                <div class="mini-grid small-3"><span class="mini-cell neighbor">↖</span><span
+                        class="mini-cell neighbor">↑</span><span class="mini-cell neighbor">↗</span><span
+                        class="mini-cell neighbor">←</span><span class="mini-cell current">0</span><span
+                        class="mini-cell neighbor">→</span><span class="mini-cell neighbor">↙</span><span
+                        class="mini-cell neighbor">↓</span><span class="mini-cell neighbor">↘</span></div>
+                <div class="visual-labels"><b>dr</b><span>Смещение по строкам.</span><b>dc</b><span>Смещение по столбцам.</span><span>Центральная клетка тоже попадает в перебор, но уже открыта - повторно открывать её не нужно.</span>
+                </div>
+            </div>
+        </div>
+        <h3 style="font-size:16px;margin:20px 0 6px">5. Вычисляем координаты и проверяем границы</h3>
+        <pre class="code">int nr = r + dr;
+int nc = c + dc;
+if (isInside(nr, nc) &amp;&amp; !cells[nr][nc].isOpen()) {
+    ...
+}</pre>
+        <p class="q-hint">Координаты <code>nr</code> и <code>nc</code> - строка и столбец соседа. Метод
+            <code>isInside()</code> проверяет, что сосед находится на поле. Вторая часть условия проверяет, что клетка
+            ещё закрыта. Благодаря этому программа не обращается за границы игрового поля и не обрабатывает уже открытые
+            клетки.</p>
+        <h3 style="font-size:16px;margin:20px 0 6px">6. Снимаем флаг и открываем клетку</h3>
+        <pre class="code">cells[nr][nc].setFlagged(false);
+cells[nr][nc].setOpen(true);
+changed = true;</pre>
+        <ul style="margin:0 0 12px 20px;padding:0">
+            <li><code>setFlagged(false)</code> убирает флажок, если игрок поставил его на этой клетке.</li>
+            <li><code>setOpen(true)</code> открывает клетку.</li>
+            <li><code>changed = true</code> сообщает циклу <code>while</code>, что поле изменилось и нужен ещё один
+                проход.
+            </li>
+        </ul>
+        <p class="q-hint"><b>Главная мысль:</b> программа открывает соседей только у уже открытых пустых клеток.
+            Открытая клетка с числом не запускает дальнейшее расширение. Повторные проходы позволяют добраться и открыть
+            все рядом стоящие пустые клетки.</p>
+    </div>
+
+    <div class="card">
+        <div class="q-head"><span class="q-num">i</span><span
+                class="q-text">Как раскрывается область пустых клеток</span></div>
+        <p class="mine-demo-intro">На поле 5 × 5 показаны мины, числа, флажки и открытые клетки. Нажимайте «Следующий
+            шаг», чтобы проследить, как работает алгоритм полностью.</p>
+        <div class="visual-hint"><span
+                class="visual-hint-emoji">👇</span><span>Это интерактивный пример - нажимайте кнопки под полем</span>
+        </div>
+        <div class="zero-grid" id="zeroGrid" aria-label="Игровое поле Сапёр: 5 строк и 5 столбцов"></div>
+        <div class="zero-loop-state" id="zeroLoopState" aria-live="polite"></div>
+
+        <div class="zero-status" id="zeroStatus" aria-live="polite">Начинаем с одной открытой пустой клетки (2, 2).
+            Нажмите «Следующий шаг».
+        </div>
+        <div class="zero-controls">
+            <button type="button" id="zeroNext">Следующий шаг</button>
+            <button type="button" id="zeroAuto">Автоматически</button>
+            <button type="button" class="secondary" id="zeroReset">Сначала</button>
+        </div>
+        <div class="mine-demo-legend"><span><i class="mine-demo-key current"></i> текущая открытая клетка</span><span><i
+                class="mine-demo-key neighbor"></i> проверяемый сосед</span><span><i class="mine-demo-key done"></i> открытая клетка</span><span><i
+                class="mine-demo-key mine"></i> мина</span><span><i class="mine-demo-key skipped"></i> пропуск / уже открыта</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-head"><span class="q-num">✅</span><span class="q-text">Основное задание</span></div>
+        <p class="q-hint" style="margin:0 0 8px">Соберите метод <code>expandZeros()</code> из готовых фрагментов.
+            Размещайте блоки в правильном порядке и соблюдайте отступы: вложенные циклы и условия должны находиться
+            внутри друг друга.</p>
+        <p class="q-hint" style="margin:0 0 8px"><b>«Набор блоков»</b> содержит все нужные фрагменты и несколько лишних
+            блоков-обманок. <b>«Код класса Board»</b> - заготовка метода с пустыми слотами. Полупрозрачные символы
+            <code>|</code> показывают уровень отступа.</p>
+        <p class="q-hint" style="margin:0 0 8px">Нажмите «Проверить». Правильные блоки станут зелёными, ошибки и пустые
+            слоты - красными. Когда
+            всё будет собрано, сфотографируйте результат и покажите преподавателю.</p>
+        <div class="legend"><span><i class="sw-ok"></i> блок на своём месте</span><span><i class="sw-bad"></i> ошибка / пустой слот</span><span><i
+                class="sw-pipe">|</i> уровень отступа</span></div>
+    </div>
+    <div class="card">
+        <div class="q-head"><span class="q-num">1</span><span class="q-text">Набор блоков</span></div>
+        <div class="pool" id="pool"></div>
+    </div>
+    <div class="card">
+        <div class="q-head"><span class="q-num">2</span><span class="q-text">Код класса Board</span></div>
+        <div class="code-area" id="codeArea"></div>
+        <div class="actions-bar">
+            <div class="actions">
+                <button id="submitBtn" type="button">Проверить</button>
+                <button id="resetBtn" type="button">Сбросить</button>
+            </div>
+            <div id="resultLine" class="result-line"></div>
+        </div>
+    </div>
+    <footer>Разработка игр на Java / Домашнее задание №11 / 22.11.26 - 29.11.26</footer>
+</div>
+<script>
+    (function () {
+        'use strict';
+        const SOLUTION = [
+            'private void expandZeros() {',
+            '    |boolean changed = true;',
+            '    |while (changed) {',
+            '    |    |changed = false;',
+            '    |    |for (int r = 0; r < rows; r++) {',
+            '    |    |    |for (int c = 0; c < cols; c++) {',
+            '    |    |    |    |Cell cell = cells[r][c];',
+            '    |    |    |    |if (!cell.isOpen() || cell.isMine() || cell.getNeighborMines() != 0) {\n    |    |    |    |    |continue;\n    |    |    |    |}',
+            '    |    |    |    |for (int dr = -1; dr <= 1; dr++) {',
+            '    |    |    |    |    |for (int dc = -1; dc <= 1; dc++) {',
+            '    |    |    |    |    |    |int nr = r + dr;\n    |    |    |    |    |    |int nc = c + dc;',
+            '    |    |    |    |    |    |if (isInside(nr, nc) && !cells[nr][nc].isOpen()) {',
+            '    |    |    |    |    |    |    |cells[nr][nc].setFlagged(false);\n    |    |    |    |    |    |    |cells[nr][nc].setOpen(true);\n    |    |    |    |    |    |    |changed = true;',
+            '    |    |    |    |    |    |}',
+            '    |    |    |    |    |}',
+            '    |    |    |    |}',
+            '    |    |    |}',
+            '    |    |}',
+            '    |}',
+            '}'];
+        const DISTRACTORS = ['    |    |changed = true;', '    |    |    |    |if (cell.isOpen() && cell.isMine()) continue;', '    |    |    |    |    |cells[nr][nc].setOpen(false);', '    |    |    |    |    |    |if (!isInside(nr, nc)) {'];
+        const codeArea = document.getElementById('codeArea'), pool = document.getElementById('pool'),
+            resultLine = document.getElementById('resultLine'), slots = [];
+        let selected = null, dragEl = null;
+
+        function esc(s) {
+            return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        }
+
+        function renderLine(line) {
+            let i = 0;
+            while (i < line.length && (line[i] === ' ' || line[i] === '|')) i++;
+            return line.slice(0, i).replace(/\|/g, '<span class="indent-guide">|</span>') + esc(line.slice(i))
+        }
+
+        function renderBlockText(t) {
+            return t.split('\n').map(renderLine).join('\n')
+        }
+
+        function shuffle(a) {
+            for (let i = a.length - 1; i > 0; i--) {
+                let j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]]
+            }
+            return a
+        }
+
+        function clearMarks() {
+            slots.forEach(s => s.classList.remove('correct-mark', 'wrong-mark', 'missing-mark'));
+            resultLine.textContent = '';
+            resultLine.className = 'result-line'
+        }
+
+        function clearSelection() {
+            if (selected) selected.classList.remove('selected');
+            selected = null
+        }
+
+        function placeBlock(el, i) {
+            let inner = slots[i].querySelector('.slot-inner'), old = inner.querySelector('.block');
+            if (old && old !== el) pool.appendChild(old);
+            inner.appendChild(el);
+            clearMarks()
+        }
+
+        function returnToPool(el) {
+            pool.appendChild(el);
+            clearMarks()
+        }
+
+        SOLUTION.forEach((_, i) => {
+            if (i === 0) {
+                let h = document.createElement('div');
+                h.className = 'method-label';
+                h.textContent = 'метод expandZeros';
+                codeArea.appendChild(h)
+            }
+            let slot = document.createElement('div');
+            slot.className = 'slot';
+            slot.dataset.index = i;
+            let inner = document.createElement('div');
+            inner.className = 'slot-inner';
+            slot.appendChild(inner);
+            codeArea.appendChild(slot);
+            slots.push(slot)
+        });
+        let defs = SOLUTION.map((text, i) => ({id: 's' + i, text})).concat(DISTRACTORS.map((text, i) => ({
+            id: 'd' + i,
+            text
+        })));
+        shuffle(defs).forEach(d => {
+            let el = document.createElement('div');
+            el.className = 'block';
+            el.draggable = true;
+            el.dataset.id = d.id;
+            el.dataset.text = d.text;
+            el.innerHTML = renderBlockText(d.text);
+            pool.appendChild(el)
+        });
+        pool.addEventListener('click', e => {
+            let b = e.target.closest('.block');
+            if (!b) {
+                clearSelection();
+                return
+            }
+            if (selected === b) {
+                clearSelection();
+                return
+            }
+            clearSelection();
+            selected = b;
+            b.classList.add('selected')
+        });
+        codeArea.addEventListener('click', e => {
+            let slot = e.target.closest('.slot');
+            if (!slot) return;
+            let i = Number(slot.dataset.index), occupant = slot.querySelector('.block');
+            if (selected) {
+                if (selected === occupant) returnToPool(selected); else placeBlock(selected, i);
+                clearSelection()
+            } else if (occupant) returnToPool(occupant)
+        });
+        document.addEventListener('dragstart', e => {
+            let b = e.target.closest && e.target.closest('.block');
+            if (!b) return;
+            dragEl = b;
+            b.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move'
+        });
+        document.addEventListener('dragend', () => {
+            if (dragEl) dragEl.classList.remove('dragging');
+            dragEl = null;
+            slots.forEach(s => s.classList.remove('over'))
+        });
+        slots.forEach((s, i) => {
+            s.addEventListener('dragover', e => {
+                e.preventDefault();
+                s.classList.add('over')
+            });
+            s.addEventListener('dragleave', e => {
+                if (!s.contains(e.relatedTarget)) s.classList.remove('over')
+            });
+            s.addEventListener('drop', e => {
+                e.preventDefault();
+                s.classList.remove('over');
+                if (dragEl) placeBlock(dragEl, i)
+            })
+        });
+        pool.addEventListener('dragover', e => e.preventDefault());
+        pool.addEventListener('drop', e => {
+            e.preventDefault();
+            if (dragEl) returnToPool(dragEl)
+        });
+        document.getElementById('submitBtn').addEventListener('click', () => {
+            let correct = 0;
+            slots.forEach((s, i) => {
+                s.classList.remove('correct-mark', 'wrong-mark', 'missing-mark');
+                let b = s.querySelector('.block');
+                if (!b) s.classList.add('missing-mark'); else if (b.dataset.text === SOLUTION[i]) {
+                    s.classList.add('correct-mark');
+                    correct++
+                } else s.classList.add('wrong-mark')
+            });
+            resultLine.className = 'result-line ' + (correct === slots.length ? 'ok' : 'bad');
+            resultLine.textContent = correct === slots.length ? 'Готово! Все ' + slots.length + ' блоков на своих местах 🎉' : 'Верно ' + correct + ' из ' + slots.length + '. Зелёные - правильно, красные - ошибка или пустой слот.'
+        });
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            clearSelection();
+            document.querySelectorAll('.block').forEach(b => {
+                b.classList.remove('dragging');
+                pool.appendChild(b)
+            });
+            shuffle(Array.from(pool.children)).forEach(el => pool.appendChild(el));
+            clearMarks();
+            slots.forEach(s => s.classList.remove('over'))
+        });
+    })();
+
+    /* Пошаговая модель: показывает выполнение всех циклов expandZeros() */
+    (function () {
+        const grid = document.getElementById('zeroGrid'), status = document.getElementById('zeroStatus'),
+            state = document.getElementById('zeroLoopState'), next = document.getElementById('zeroNext'),
+            auto = document.getElementById('zeroAuto'), resetBtn = document.getElementById('zeroReset');
+        if (!grid) return;
+        const N = 5, mines = new Set(['0,4', '1,4', '3,0', '4,0', '4,4']), initialOpen = '2,2';
+        const key = (r, c) => r + ',' + c;
+        let opened, flagged, round = 0, timer = null, runner = null, finished = false,
+            view = {r: '-', c: '-', dr: '-', dc: '-', nr: '-', nc: '-'}, current = null, target = null, newThis = [],
+            skipped = null, activeLine = 'while';
+
+        function count(r, c) {
+            let n = 0;
+            for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) if (mines.has(key(r + dr, c + dc))) n++;
+            return n
+        }
+
+        function stop() {
+            if (timer !== null) clearInterval(timer);
+            timer = null;
+            auto.textContent = 'Автоматически'
+        }
+
+        function setLine(line) {
+            activeLine = line;
+            document.querySelectorAll('.zero-code [data-line]').forEach(el => el.classList.toggle('active-line', el.dataset.line === line))
+        }
+
+        function draw() {
+            grid.innerHTML = '';
+            for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+                const k = key(r, c), el = document.createElement('div');
+                el.className = 'zero-cell';
+                if (mines.has(k)) {
+                    el.classList.add('mine');
+                    el.textContent = '✹'
+                } else if (opened.has(k)) {
+                    el.classList.add('open');
+                    const n = count(r, c);
+                    el.textContent = String(n)
+                }
+                if (current === k) el.classList.add('zero-current');
+                if (target === k) el.classList.add('neighbor-current');
+                if (newThis.includes(k)) el.classList.add('newly');
+                if (skipped === k) el.classList.add('skipped');
+                if (flagged.has(k) && !opened.has(k)) el.classList.add('flagged');
+                grid.appendChild(el);
+            }
+            state.innerHTML = ['r', 'c', 'dr', 'dc', 'nr', 'nc'].map(k => '<div><b>' + k + '</b>' + view[k] + '</div>').join('') +
+                '<div><b>while</b>' + (round || '-') + '</div>';
+            setLine(activeLine);
+        }
+
+        function* algorithm() {
+            let changed = true;
+            yield {
+                line: 'while',
+                message: 'Проверяем while (changed). В начале changed = true, поэтому выполняем первый проход.'
+            };
+            while (changed) {
+                changed = false;
+                round++;
+                newThis = [];
+                current = null;
+                target = null;
+                skipped = null;
+                yield {
+                    line: 'reset',
+                    message: 'Начался проход №' + round + '. Сбрасываем changed = false: пока считаем, что новых открытых клеток не будет.'
+                };
+                for (let r = 0; r < N; r++) {
+                    view.r = r;
+                    view.c = '-';
+                    view.dr = '-';
+                    view.dc = '-';
+                    view.nr = '-';
+                    view.nc = '-';
+                    yield {
+                        line: 'r',
+                        message: 'Внешний цикл: r = ' + r + '. Выбрали строку ' + r + '; внутренний цикл c начнёт перебирать её столбцы.'
+                    };
+                    for (let c = 0; c < N; c++) {
+                        view.c = c;
+                        view.dr = '-';
+                        view.dc = '-';
+                        view.nr = '-';
+                        view.nc = '-';
+                        current = key(r, c);
+                        target = null;
+                        skipped = null;
+                        yield {
+                            line: 'cell',
+                            message: 'Внутренний цикл: c = ' + c + '. Берём cells[' + r + '][' + c + '] - текущая клетка выделена рамкой.'
+                        };
+                        if (!opened.has(current) || mines.has(current) || count(r, c) !== 0) {
+                            skipped = current;
+                            let reason = !opened.has(current) ? 'клетка закрыта' : mines.has(current) ? 'это мина' : 'рядом с клеткой есть мины, поэтому это не ноль';
+                            yield {
+                                line: 'skip',
+                                message: 'Условие if истинно: ' + reason + '. Команда continue пропускает оставшуюся часть тела цикла и переходит к следующему c.'
+                            };
+                            skipped = null;
+                            continue;
+                        }
+                        yield {
+                            line: 'dr',
+                            message: 'Клетка (' + r + ', ' + c + ') открыта и содержит 0 мин рядом. Проверяем её соседей: цикл dr начинает со значения -1.'
+                        };
+                        for (let dr = -1; dr <= 1; dr++) {
+                            view.dr = dr;
+                            view.dc = '-';
+                            yield {
+                                line: 'dr',
+                                message: 'Цикл dr: dr = ' + dr + '. Выбрали вертикальное смещение. Теперь цикл dc переберёт три горизонтальных смещения.'
+                            };
+                            for (let dc = -1; dc <= 1; dc++) {
+                                view.dc = dc;
+                                const nr = r + dr, nc = c + dc, nk = key(nr, nc);
+                                view.nr = nr;
+                                view.nc = nc;
+                                target = (nr >= 0 && nr < N && nc >= 0 && nc < N) ? nk : null;
+                                yield {
+                                    line: 'coords',
+                                    message: 'Цикл dc: dc = ' + dc + '. Вычисляем координаты соседа: nr = ' + r + ' + (' + dr + ') = ' + nr + ', nc = ' + c + ' + (' + dc + ') = ' + nc + '.'
+                                };
+                                const inside = nr >= 0 && nr < N && nc >= 0 && nc < N;
+                                if (!inside) {
+                                    yield {
+                                        line: 'inside',
+                                        message: 'Проверка isInside(' + nr + ', ' + nc + ') вернула false: сосед за границами поля. Открывать его нельзя.'
+                                    };
+                                    target = null;
+                                    continue;
+                                }
+                                if (opened.has(nk)) {
+                                    yield {
+                                        line: 'inside',
+                                        message: 'Сосед (' + nr + ', ' + nc + ') находится на поле, но уже открыт. Условие !cells[nr][nc].isOpen() ложно - пропускаем его.'
+                                    };
+                                    continue;
+                                }
+                                yield {
+                                    line: 'inside',
+                                    message: 'Сосед (' + nr + ', ' + nc + ') находится на поле и ещё закрыт. Условие if выполнено - сейчас откроем эту клетку.'
+                                };
+                                flagged.delete(nk);
+                                opened.add(nk);
+                                newThis.push(nk);
+                                changed = true;
+                                yield {
+                                    line: 'open',
+                                    message: 'Открываем (' + nr + ', ' + nc + '): снимаем флажок командой setFlagged(false), затем вызываем setOpen(true).'
+                                };
+                                yield {
+                                    line: 'changed',
+                                    message: 'Устанавливаем changed = true. Значит, за этот проход появилась новая открытая клетка и после завершения обхода while повторится.'
+                                };
+                            }
+                        }
+                    }
+                }
+                current = null;
+                target = null;
+                view = {r: '-', c: '-', dr: '-', dc: '-', nr: '-', nc: '-'};
+                yield {
+                    line: 'while',
+                    message: 'Проход №' + round + ' завершён. ' + (changed ? 'changed = true: были открытия, поэтому while запустит ещё один проход.' : 'changed = false: новых клеток не появилось, цикл while завершится.')
+                };
+            }
+            finished = true;
+            yield {
+                line: 'end',
+                message: 'Готово! Алгоритм больше не находит закрытых соседей у открытых нулей. Все доступные клетки области раскрыты.'
+            };
+        }
+
+        function answer(value, good) {
+            return '<span style="color:var(--' + (good ? 'correct' : 'wrong') + ');font-weight:700">' + value + '</span>'
+        }
+
+        function statusRow(label, value) {
+            return '<div>' + label + ' ' + value + '</div>'
+        }
+
+        // Панель сообщений оформлена по образцу исходного задания: короткие строки-вопросы,
+        // координаты выделены жирным, ответы «Да/Нет» окрашены в зелёный и красный.
+        function buildStatusHTML(e) {
+            const rows = [];
+            const hasCell = current !== null;
+            const coords = hasCell ? current.split(',').map(Number) : null;
+            const r = coords ? coords[0] : null, c = coords ? coords[1] : null;
+            if (e.line === 'while') {
+                rows.push(statusRow('Цикл while:', '<b>проверяем условие changed</b>'));
+                rows.push(statusRow('Значение changed:', '<b>' + (finished ? 'false' : (e.message.includes('changed = true') ? 'true' : 'false')) + '</b>'));
+            } else if (e.line === 'reset') {
+                rows.push(statusRow('Проход цикла while:', '<b>№' + round + '</b>'));
+                rows.push(statusRow('Сбрасываем changed:', answer('false', false)));
+            } else if (e.line === 'r') {
+                rows.push(statusRow('Внешний цикл:', 'r = <b>' + view.r + '</b>'));
+                rows.push(statusRow('Текущая строка:', '<b>' + view.r + '</b>'));
+            } else if (e.line === 'cell' || e.line === 'skip') {
+                rows.push(statusRow('Текущая клетка:', '<b>(' + r + ', ' + c + ')</b>'));
+                rows.push(statusRow('Клетка открыта?', answer(opened.has(current) ? 'Да' : 'Нет', opened.has(current))));
+                rows.push(statusRow('В клетке есть мина?', answer(mines.has(current) ? 'Да' : 'Нет', mines.has(current))));
+                if (opened.has(current) && !mines.has(current)) rows.push(statusRow('Количество мин рядом:', '<b>' + count(r, c) + '</b>'));
+                if (e.line === 'skip') rows.push(statusRow('Пропускаем клетку?', answer('Да - continue', false)));
+            } else if (e.line === 'dr') {
+                rows.push(statusRow('Клетка:', '<b>(' + r + ', ' + c + ')</b>'));
+                rows.push(statusRow('Клетка открыта и содержит 0 мин?', answer('Да', true)));
+                rows.push(statusRow('Цикл dr:', 'текущее значение <b>' + view.dr + '</b>'));
+            } else if (e.line === 'coords' || e.line === 'inside' || e.line === 'open' || e.line === 'changed') {
+                const nr = Number(view.nr), nc = Number(view.nc), inside = nr >= 0 && nr < N && nc >= 0 && nc < N,
+                    nk = key(nr, nc), isOpen = inside && opened.has(nk);
+                rows.push(statusRow('Клетка:', '<b>(' + r + ', ' + c + ')</b>'));
+                rows.push(statusRow('Сосед клетки (смещение):', '<b>(' + view.dr + ', ' + view.dc + ')</b>'));
+                rows.push(statusRow('Сосед клетки (основные):', '<b>(' + nr + ', ' + nc + ')</b>'));
+                rows.push(statusRow('Сосед выходит за границы поля?', answer(inside ? 'Нет' : 'Да - пропускаем', !inside)));
+                if (inside) {
+                    rows.push(statusRow('Сосед уже открыт?', answer(isOpen ? 'Да - пропускаем' : 'Нет', isOpen)));
+                    if (e.line === 'open' || e.line === 'changed') {
+                        rows.push(statusRow('На клетке установлен флажок?', answer(flagged.has(nk) ? 'Да - снимаем' : 'Нет', flagged.has(nk))));
+                        rows.push(statusRow('Открываем клетку?', answer('Да', true)));
+                    }
+                }
+            } else if (e.line === 'end') {
+                rows.push(statusRow('Результат:', '<b>все доступные клетки области раскрыты</b>'));
+                rows.push(statusRow('Цикл while:', answer('завершён', true)));
+            }
+            rows.push(statusRow('Что происходит:', e.message));
+            return rows.join('');
+        }
+
+        function advance() {
+            if (finished) return;
+            const result = runner.next();
+            if (result.done) {
+                finished = true;
+                stop();
+                return
+            }
+            const e = result.value;
+            setLine(e.line);
+            status.innerHTML = buildStatusHTML(e);
+            draw();
+            if (finished) stop()
+        }
+
+        function reset() {
+            stop();
+            opened = new Set([initialOpen]);
+            flagged = new Set(['1,1', '2,3', '3,2']);
+            round = 0;
+            finished = false;
+            view = {r: '-', c: '-', dr: '-', dc: '-', nr: '-', nc: '-'};
+            current = null;
+            target = null;
+            newThis = [];
+            skipped = null;
+            runner = algorithm();
+            status.innerHTML = '<div>Начинаем с клетки <b>(2, 2)</b>. Нажмите «Следующий шаг», чтобы проверить первого соседа.</div>';
+            draw()
+        }
+
+        next.addEventListener('click', advance);
+        auto.addEventListener('click', () => {
+            if (timer !== null) stop(); else if (!finished) {
+                auto.textContent = 'Остановить';
+                timer = setInterval(advance, 850)
+            }
+        });
+        resetBtn.addEventListener('click', reset);
+        reset();
+    })();
+</script>
+</body>
+</html>
