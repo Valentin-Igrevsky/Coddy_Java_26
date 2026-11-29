@@ -143,6 +143,38 @@ public class Board {
 ```
 
 ```java
+    public void print(boolean showMines) {
+        System.out.println();
+        System.out.print("    ");
+        for (int c = 0; c < cols; c++) {
+            System.out.print(pad(c + 1) + " ");
+        }
+        System.out.println();
+
+        for (int r = 0; r < rows; r++) {
+            System.out.print(pad(r + 1) + " |");
+            for (int c = 0; c < cols; c++) {
+                System.out.print(" " + symbolAt(r, c, showMines) + " ");
+            }
+            System.out.println();
+        }
+        System.out.println();
+    }
+    
+    private String pad(int number) {
+        return number < 10 ? " " + number : "" + number;
+    }
+
+    public boolean isOpen(int row, int col) {
+        return cells[row][col].isOpen();
+    }
+    
+    public boolean isFlagged(int row, int col) {
+        return cells[row][col].isFlagged();
+    }
+```
+
+```java
 public class Cell {
     private boolean mine;
     private boolean open;
