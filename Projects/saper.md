@@ -112,6 +112,37 @@ public class Board {
 ```
 
 ```java
+    private void expandZeros() {
+        boolean changed = true;
+
+        while (changed) {
+            changed = false;
+
+            for (int r = 0; r < rows; r++) {
+                for (int c = 0; c < cols; c++) {
+                    Cell cell = cells[r][c];
+                    if (!cell.isOpen() || cell.isMine() || cell.getNeighborMines() != 0) {
+                        continue;
+                    }
+
+                    for (int dr = -1; dr <= 1; dr++) {
+                        for (int dc = -1; dc <= 1; dc++) {
+                            int nr = r + dr;
+                            int nc = c + dc;
+                            if (isInside(nr, nc) && !cells[nr][nc].isOpen()) {
+                                cells[nr][nc].setFlagged(false);
+                                cells[nr][nc].setOpen(true);
+                                changed = true;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+```
+
+```java
 public class Cell {
     private boolean mine;
     private boolean open;
